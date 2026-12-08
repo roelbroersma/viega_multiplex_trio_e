@@ -18,6 +18,27 @@ It's running a webserver (lighthttpd) with some .php files. It uses a web API, s
 
 It sends and receives RS232 commands.
 
+## Multiplex Trio E3 controller bus
+
+The Carambola 2 Wi-Fi module talks to the mixing-unit controller over RS-232 at **9600 baud, 8N1**. The web interface passes commands to `tlc-iot`, which sends them over the serial line. The two units report separate firmware versions. The published updater installs `iot.bin` on the Carambola. The mixing-unit chip and its firmware update method are still unknown. [Hardware](#hardware) · [Updater](www/inc/update.php#L17-L37)
+
+### Known commands
+
+From `tlc-iot` in Wi-Fi firmware **4.03**. `…` marks omitted parameters.
+
+| Command | Function |
+|---|---|
+| `FpDDD` | Reads a controller register. `DDD` is a three-digit decimal address. |
+| `Fu…` | Sets the target water temperature. |
+| `Ft…` | Sets the flow. |
+| `Fi…`, `Fj…` | Set display and colour values. Individual parameters are still unclear. |
+| `Fs0`, `Fs1` | Control the electric drain plug (`popup`). |
+| `Fb000` | Used during fill/reset. Its effect on its own is unknown. |
+| `Fr` | Used in the refresh/reset sequence. |
+| `Fl` | Reads the controller serial number. |
+| `Fn` | Used during initialisation or notification. Exact role unknown. |
+| `Fk` | Reads the controller firmware version. |
+
 ## Connect a console to the Wifi Module (via serial)
 Solder a RX (pin 43), TX (pin 44) and GND (pin 47) wire to the Carambola 2 module, this is quite simple because the solder points are quite big.
 ![image](https://github.com/user-attachments/assets/b6444457-95e1-4051-a275-cfd323a621c6)
