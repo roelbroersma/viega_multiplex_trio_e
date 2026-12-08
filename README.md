@@ -35,9 +35,11 @@ From `tlc-iot` in Wi-Fi firmware **4.03**. `…` marks omitted parameters.
 | `Fs0`, `Fs1` | Control the electric drain plug (`popup`). |
 | `Fb000` | Used during fill/reset. Its effect on its own is unknown. |
 | `Fr` | Used in the refresh/reset sequence. |
-| `Fl` | Reads the controller serial number. |
+| `Fl` | Reads the five-digit water measurement used to track filling. Its physical unit is unconfirmed. |
 | `Fn` | Used during initialisation or notification. Exact role unknown. |
-| `Fk` | Reads the controller firmware version. |
+| `Fk` | Reads the three-digit temperature measurement. The web interface divides it by ten to report degrees. |
+
+[Full 4.03 protocol map, disassembly and pseudocode](firmware/v4.03/tlc-iot-protocol.md)
 
 ## Connect a console to the Wifi Module (via serial)
 Solder a RX (pin 43), TX (pin 44) and GND (pin 47) wire to the Carambola 2 module, this is quite simple because the solder points are quite big.

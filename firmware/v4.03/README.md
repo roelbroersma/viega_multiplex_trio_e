@@ -10,6 +10,9 @@ Firmware for the Wi-Fi module of the Viega Multiplex Trio E. I removed private d
 | [rootfs-4.03.squashfs](rootfs-4.03.squashfs) | The Linux root filesystem inside the flash image. **SquashFS** stores a directory tree in a compressed, read-only file. This image uses SquashFS 4.0 with XZ compression. It contains programs, libraries, configuration and the web interface. The kernel and bootloader sit outside it. |
 | [extracted/](extracted/) | The files and symbolic links from that same SquashFS, unpacked so you can browse them on GitHub. |
 | [tlc-iot](tlc-iot) | The original MIPS executable, also present at [`/usr/bin/tlc-iot`](extracted/usr/bin/tlc-iot). It translates requests from the web interface into serial commands for the mixer controller and reads its replies. |
+| [tlc-iot-protocol.md](tlc-iot-protocol.md) | Protocol map for this executable, including local commands, controller requests, registers and open questions. |
+| [tlc-iot-4.03.asm.txt](tlc-iot-4.03.asm.txt) | Complete MIPS disassembly with file offsets, original bytes and annotations for all 23 controller request calls. |
+| [tlc-iot-4.03-pseudocode.c](tlc-iot-4.03-pseudocode.c) | Ghidra pseudocode for each recovered routine. Types and names are inferred. |
 
 Use an original backup for device recovery. The sanitized image has not been tested on hardware.
 
