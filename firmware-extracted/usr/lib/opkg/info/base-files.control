@@ -1,0 +1,9 @@
+Package: base-files
+Version: 169-unknown
+Depends: libc, netifd, procd, jsonfilter, usign, fstools
+Source: package/base-files
+License: GPL-2.0
+Section: base
+Architecture: ar71xx
+Installed-Size: 2028074
+Description:  This package contains a base filesystem and system scripts for OpenWrt.

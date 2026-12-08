@@ -1,0 +1,9 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006 OpenWrt.org
+START=15
+
+
+start() {
+	/sbin/uci set wireless.radio0.disabled=1
+	/sbin/uci commit
+}

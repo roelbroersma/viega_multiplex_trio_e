@@ -14,7 +14,7 @@
 	if(strlen($key[1]) > 7)
 		$password = $key[1];
 	else
-		$password = "12341234";
+		$password = "xxxxxxxx";
 
 	// Check if we have an older WLAN configuration
 	$out = trim(shell_exec("/sbin/uci get wireless.@wifi-iface[1].mode"));

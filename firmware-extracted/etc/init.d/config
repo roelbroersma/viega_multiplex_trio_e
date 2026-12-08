@@ -1,0 +1,24 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006 OpenWrt.org
+START=16
+
+
+start() {
+	/bin/echo timer > /sys/class/leds/carambola2:orange:eth1/trigger
+	/etc/init.d/dropbear disable
+	/bin/cp /www/config/rc.local /etc/
+	/bin/cp /www/config/php7-fastcgi /etc/config
+	/bin/cp /www/config/network /etc/config
+	/bin/cp /www/config/sysupgrade.conf /etc
+	/bin/cp /www/config/root /etc/crontabs/root
+	/bin/cp /www/config/http /etc/crontabs/http
+	/bin/cp /www/config/passwd /etc
+	/bin/cp /www/config/group /etc
+	/bin/cp /www/config/shadow /etc
+	/bin/cp /www/config/sudoers /etc
+	/bin/cp /www/config/php.ini /etc
+	/bin/cp /www/config/sshd_config /etc/ssh
+	/bin/cp /www/config/lighttpd.conf.noauth /etc/lighttpd/lighttpd.conf
+	/bin/echo "/dev/mtd1 0x0 0x10000 0x10000" > /etc/fw_env.config
+	/usr/bin/php-cgi /www/init/wlan.php
+}

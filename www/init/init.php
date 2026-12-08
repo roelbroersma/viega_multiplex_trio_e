@@ -15,7 +15,7 @@ $key = explode('=', $result[0]);
 if (strlen($key[1]) > 7)
 	$password = $key[1];
 else
-	$password = "12341234";
+	$password = "xxxxxxxx";
 
 if (!file_exists("/oblamatik/")) {
 	mkdir("/oblamatik");

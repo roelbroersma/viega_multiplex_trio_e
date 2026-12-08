@@ -1,0 +1,9 @@
+Package: kmod-ath
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (=4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-mac80211
+Source: package/kernel/mac80211
+Section: kernel
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: ar71xx
+Installed-Size: 11589
+Description:  This module contains some common parts needed by Atheros Wireless drivers.

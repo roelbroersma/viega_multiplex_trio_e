@@ -1,0 +1,10 @@
+Package: kmod-nls-base
+Version: 4.4.14-1
+Depends: kernel (=4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227)
+Source: package/kernel/linux
+License: GPLv2
+Section: kernel
+Status: unknown hold not-installed
+Architecture: ar71xx
+Installed-Size: 3033
+Description:  Kernel module for NLS (Native Language Support)

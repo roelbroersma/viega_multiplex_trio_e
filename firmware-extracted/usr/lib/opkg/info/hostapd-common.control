@@ -1,0 +1,10 @@
+Package: hostapd-common
+Version: 2016-06-15-2
+Depends: libc
+Source: package/network/services/hostapd
+License: BSD-3-Clause
+Section: net
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: ar71xx
+Installed-Size: 5327
+Description:  hostapd/wpa_supplicant common support files

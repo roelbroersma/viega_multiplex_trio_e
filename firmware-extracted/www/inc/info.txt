@@ -1,0 +1,1 @@
+{"version":"2.5-4.03","serial_number":"0000000000","serial_number_iot":"0000000000","password":"xxxxxxxx","name":"example","ip":"192.0.2.1"}

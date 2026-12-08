@@ -23,7 +23,7 @@
 	$array['serial_number'] = $info->serial_number;
 	$array['serial_number_iot'] = $info->serial_number_iot;
 	$array['type'] = '1';
-	$array['hash'] = hash('sha512', $info->password . 'hugogehtgernefischen');
+	$array['hash'] = hash('sha512', $info->password . 'xxxxxxxx');
 	$array['mac_address'] = read_mac();
 	$array['ip_address'] = get_local_ip();
 	$array['version_number'] = get_url('https://127.0.0.1/api/version/');

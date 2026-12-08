@@ -1,0 +1,8 @@
+Package: tlc-iot
+Version: 1.10.0-10
+Depends: libc, libconfig, argtable
+Source: package/oblamatik/tlc_iot
+Section: oblamatik
+Architecture: ar71xx
+Installed-Size: 12759
+Description:  TLC Controller Application.

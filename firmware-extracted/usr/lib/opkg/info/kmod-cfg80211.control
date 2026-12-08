@@ -1,0 +1,9 @@
+Package: kmod-cfg80211
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (=4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), iw
+Source: package/kernel/mac80211
+Section: kernel
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: ar71xx
+Installed-Size: 121295
+Description:  cfg80211 is the Linux wireless LAN (802.11) configuration API.

@@ -1,0 +1,11 @@
+Package: lighttpd
+Version: 1.4.49-3
+Depends: libc, libopenssl, libpcre, libpthread
+Source: feeds/packages/net/lighttpd
+License: BSD-3c
+LicenseFiles: COPYING
+Section: net
+Maintainer: W. Michael Petullo <mike@flyn.org>
+Architecture: ar71xx
+Installed-Size: 125311
+Description:  A flexible and lightweight web server

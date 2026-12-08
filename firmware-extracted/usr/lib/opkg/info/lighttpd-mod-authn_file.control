@@ -1,0 +1,11 @@
+Package: lighttpd-mod-authn_file
+Version: 1.4.49-3
+Depends: libc, lighttpd
+Source: feeds/packages/net/lighttpd
+License: BSD-3c
+LicenseFiles: COPYING
+Section: net
+Maintainer: W. Michael Petullo <mike@flyn.org>
+Architecture: ar71xx
+Installed-Size: 5919
+Description:  File-based authentication module

@@ -1,0 +1,8 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006 OpenWrt.org
+START=10
+
+
+start() {
+	/usr/bin/php-cgi /www/init/hostname.php
+}

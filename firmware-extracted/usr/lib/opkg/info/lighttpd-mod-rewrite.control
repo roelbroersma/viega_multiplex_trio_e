@@ -1,0 +1,11 @@
+Package: lighttpd-mod-rewrite
+Version: 1.4.49-3
+Depends: libc, lighttpd, libpcre
+Source: feeds/packages/net/lighttpd
+License: BSD-3c
+LicenseFiles: COPYING
+Section: net
+Maintainer: W. Michael Petullo <mike@flyn.org>
+Architecture: ar71xx
+Installed-Size: 4330
+Description:  URL rewriting module

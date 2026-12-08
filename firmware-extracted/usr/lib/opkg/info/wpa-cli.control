@@ -1,0 +1,10 @@
+Package: wpa-cli
+Version: 2016-06-15-2
+Depends: libc
+Source: package/network/services/hostapd
+License: BSD-3-Clause
+Section: net
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: ar71xx
+Installed-Size: 29996
+Description:  WPA Supplicant command line interface

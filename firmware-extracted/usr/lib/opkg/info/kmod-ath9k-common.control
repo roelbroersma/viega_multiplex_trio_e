@@ -1,0 +1,9 @@
+Package: kmod-ath9k-common
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (=4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-ath
+Source: package/kernel/mac80211
+Section: kernel
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: ar71xx
+Installed-Size: 126157
+Description:  Atheros 802.11n wireless devices (common code for ath9k and ath9k_htc)

@@ -1,0 +1,667 @@
+Package: terminfo
+Version: 5.9-3
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: iwinfo
+Version: 2016-01-25-e4aca3910dff532ed878d0ceaf1ab6e8ad7719bf
+Depends: libc, libiwinfo
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: php7-mod-curl
+Version: 7.2.14-1
+Depends: libc, php7, libcurl
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libc
+Version: 1.1.16-1
+Depends: libgcc
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: php7-mod-openssl
+Version: 7.2.14-1
+Depends: libc, php7, libopenssl
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libpthread
+Version: 1.1.16-1
+Depends: libgcc
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: ubus
+Version: 2016-07-02-053be7df871e05478284235732f8b0608089512f
+Depends: libc, libubus, libblobmsg-json, ubusd
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: iw
+Version: 4.3-1
+Depends: libc, libnl-tiny
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: zoneinfo-europe
+Version: 2018i-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: busybox
+Version: 1.24.2-1
+Depends: libc
+Status: install user installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: argtable
+Version: 2.13-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: swconfig
+Version: 11
+Depends: libc, libuci, libnl-tiny
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libiwinfo
+Version: 2016-01-25-e4aca3910dff532ed878d0ceaf1ab6e8ad7719bf
+Depends: libc, libnl-tiny, libuci
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libcurl
+Version: 7.50.0-1
+Depends: libc, libopenssl
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: openssl-util
+Version: 1.0.2j-1
+Depends: libc, libopenssl
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/ssl/openssl.cnf 06baa8f15992bacd3e5b113cd571d828c0544d0482ccd2e15969fe819957271d
+Installed-Time: 1548146437
+
+Package: lighttpd-mod-authn_file
+Version: 1.4.49-3
+Depends: libc, lighttpd
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libcap
+Version: 2.26-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: base-files
+Version: 169-unknown
+Depends: libc, netifd, procd, jsonfilter, usign, fstools
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/config/network 6343bd5c17ca6b2f53446aeff9629ff0c2871e1556d4dc43cca6eb3d3902d42e
+ /etc/config/system 20c3ee4f8806c9bfa439cedc1f32cf1a3f10a75949ff8c85506b10281edb5631
+ /etc/hosts c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd
+ /etc/inittab f1d4bf177377d390b284698abf579f37551ab714d917af98a662b4b7a262f3f6
+ /etc/group 35b63adf31591ac37358e918a5e8d4f9c1d541c681a07861cdf1119106c0dd2e
+ /etc/passwd 6a451aa33393f47ade89b8bce4d9711818c2630394c3967265ffed276bb25a55
+ /etc/shadow ccbbfeee2dd560403fea13f7f431ebd21d9bb4b3d41e48e892013fa451f91cc4
+ /etc/profile cf122b05597393cca7f5e1e1700cc47c6d11fbb1a22089bef72654a0b524687d
+ /etc/protocols 7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52
+ /etc/services 47f3393d265c8cefc2d1ec72f8b0b02cde883ea45266e35f62ff4715208db6ed
+ /etc/shells 8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a
+ /etc/sysctl.conf 427dedc19aa6bfb2e9d5c59d9aa0af8445eeaf484cc3df29063d0ba68726e967
+ /etc/rc.local 99a8bbc9d140c47abd83adab94a4d567ad8e242866cca702215e77ac912ec546
+ /etc/sysupgrade.conf 9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6
+ /etc/config/system 20c3ee4f8806c9bfa439cedc1f32cf1a3f10a75949ff8c85506b10281edb5631
+ /etc/config/network 6343bd5c17ca6b2f53446aeff9629ff0c2871e1556d4dc43cca6eb3d3902d42e
+ /etc/config/wireless 88e6212820b657e1824b3178266f0c786f9ee9314fa5b2c7097be858a473c1d6
+ /etc/sysctl.d/local.conf 43cedc0217825c00cb1a3d49e7be43c06f70257593fb4d6d393f645e04d512de
+ /etc/sysctl.d/local.conf 43cedc0217825c00cb1a3d49e7be43c06f70257593fb4d6d393f645e04d512de
+ /etc/iproute2/rt_tables f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8
+Installed-Time: 1548146437
+
+Package: php7-cgi
+Version: 7.2.14-1
+Depends: libc, php7
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libpcre
+Version: 8.42-2
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libconfig
+Version: 1.4.9-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: php7-mod-sockets
+Version: 7.2.14-1
+Depends: libc, php7
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: netifd
+Version: 2016-12-09-edc15caac6c6d3b2d8ea17f98ecbaba81ba573dc
+Depends: libc, libuci, libnl-tiny, libubus, ubus, ubusd, jshn, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: php7-mod-hash
+Version: 7.2.14-1
+Depends: libc, php7
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: uboot-envtools
+Version: 2015.10-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: procd
+Version: 2016-07-29-2c9f5d4af1559b840c42f1443ede9f9fe809c58b
+Depends: libc, ubusd, ubus, libjson-script, ubox, libubox, libubus
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: tlc-iot
+Version: 1.10.0-10
+Depends: libc, libconfig, argtable
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: ubusd
+Version: 2016-07-02-053be7df871e05478284235732f8b0608089512f
+Depends: libc, libubox, libblobmsg-json
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: php7-fastcgi
+Version: 7.2.14-1
+Depends: libc, php7, php7-cgi
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libelf1
+Version: 0.165-1
+Depends: libc, zlib
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: avahi-nodbus-daemon
+Version: 0.7-2
+Depends: libc, libavahi-nodbus-support, libexpat, librt, libdaemon
+Provides: avahi-daemon
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/avahi/avahi-daemon.conf 65650c663773acb2c2e25e5a4158a5970cc74def4ff7f26f927819e6ab66c33a
+Installed-Time: 1548146437
+
+Package: ser2net
+Version: 3.5.1-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/ser2net.conf 881dc0d838d40d520333b26713732210b5a308f564e30457a30c8d19cc44ec4f
+Installed-Time: 1548146437
+
+Package: lighttpd
+Version: 1.4.49-3
+Depends: libc, libopenssl, libpcre, libpthread
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/lighttpd/lighttpd.conf ab2fab08b81b0c36298bacf0ca58fadead6c3059a24a72ed43c89bf06731b8b0
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: sqlite3-cli
+Version: 3260000-3
+Depends: libc, libsqlite3, libedit
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libuci
+Version: 2016-07-04.1-1
+Depends: libc, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: fstools
+Version: 2016-07-24-addd7dc21fe99f2701c1d4708071578052af401d
+Depends: libc, ubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libdaemon
+Version: 0.14-5
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: kmod-ath9k
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-ath9k-common
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: uci
+Version: 2016-07-04.1-1
+Depends: libc, libuci
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: wpad-mini
+Version: 2016-06-15-2
+Depends: libc, libnl-tiny, hostapd-common, libubus
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: php7-mod-json
+Version: 7.2.14-1
+Depends: libc, php7
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: zoneinfo-core
+Version: 2018i-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: mtd
+Version: 21
+Depends: libc, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libjson-c
+Version: 0.12-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libgcc
+Version: 5.3.0-1
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libreadline
+Version: 6.3-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: sudo
+Version: 1.8.26-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/sudoers 67797f145f3429db6e72b4f1b20a13abd0a5c152557a16eff697d05d6a16795e
+Installed-Time: 1548146437
+
+Package: libubox
+Version: 2016-11-29-77a629375d7387a33a59509d9d751a8798134cab
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: kmod-gpio-button-hotplug
+Version: 4.4.14-2
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227)
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: gnupg
+Version: 1.4.23-1
+Depends: libc, zlib, libncurses, libreadline
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: logd
+Version: 2016-07-19-aead2c0cbffdda9b46d74a998a4c6aeef423b21a
+Depends: libc, libubox, libubus, libblobmsg-json
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: librt
+Version: 1.1.16-1
+Depends: libpthread
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: kmod-mac80211
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-cfg80211, hostapd-common
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libjson-script
+Version: 2016-11-29-77a629375d7387a33a59509d9d751a8798134cab
+Depends: libc, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libavahi-nodbus-support
+Version: 0.7-2
+Depends: libc, libpthread
+Provides: libavahi
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libblobmsg-json
+Version: 2016-11-29-77a629375d7387a33a59509d9d751a8798134cab
+Depends: libc, libjson-c, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: jshn
+Version: 2016-11-29-77a629375d7387a33a59509d9d751a8798134cab
+Depends: libc, libjson-c, libubox, libblobmsg-json
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: ca-certificates
+Version: 20161130+nmu1
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1548146437
+
+Package: wpa-cli
+Version: 2016-06-15-2
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: lighttpd-mod-accesslog
+Version: 1.4.49-3
+Depends: libc, lighttpd
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libubus
+Version: 2016-07-02-053be7df871e05478284235732f8b0608089512f
+Depends: libc, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: php7
+Version: 7.2.14-1
+Depends: libc, libpcre, zlib, zoneinfo-core
+Status: install user installed
+Architecture: ar71xx
+Conffiles:
+ /etc/php.ini 914d657ec5741c61b9dcb4fa626692d8cedd2014a78fb4a168291c67f82cc646
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: usign
+Version: 2016-07-04-ef6419142a3b0fbcddcccf536e3c1880302c6f89
+Depends: libc, libubox
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: zlib
+Version: 1.2.8-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libncursesw
+Version: 5.9-3
+Depends: libc, terminfo
+Provides: libncurses
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: lighttpd-mod-auth
+Version: 1.4.49-3
+Depends: libc, lighttpd
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: at
+Version: 3.1.23-1
+Depends: libc, libelf1
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libsqlite3
+Version: 3260000-3
+Depends: libc, libpthread, zlib
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: kmod-ath
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-mac80211
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libexpat
+Version: 2.2.6-1
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: ubox
+Version: 2016-07-19-aead2c0cbffdda9b46d74a998a4c6aeef423b21a
+Depends: libc, libubox, ubusd, ubus, libubus, libuci
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: kernel
+Version: 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227
+Depends: libc
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libnl-tiny
+Version: 0.1-5
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: ntpdate
+Version: 4.2.8p12-1
+Depends: libc, libopenssl, libpthread, libcap
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: lighttpd-mod-fastcgi
+Version: 1.4.49-3
+Depends: libc, lighttpd
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: lighttpd-mod-rewrite
+Version: 1.4.49-3
+Depends: libc, lighttpd, libpcre
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: php7-mod-sqlite3
+Version: 7.2.14-1
+Depends: libc, php7, libsqlite3
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: kmod-nls-base
+Version: 4.4.14-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227)
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: jsonfilter
+Version: 2016-07-02-dea067ad67d977c247c300c06676a06adf21e0c7
+Depends: libc, libubox, libjson-c
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: hostapd-common
+Version: 2016-06-15-2
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: wireless-tools
+Version: 29-5
+Depends: libc
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: kmod-ath9k-common
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), kmod-ath
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: libopenssl
+Version: 1.0.2j-1
+Depends: libc, zlib
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
+Package: libedit
+Version: 20181209-3.1-1
+Depends: libc, libncurses
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+
+Package: kmod-cfg80211
+Version: 4.4.14+2016-05-12-1
+Depends: kernel (= 4.4.14-1-5e61c1534b8c98e51bb0d331d23a3227), iw
+Status: install user installed
+Architecture: ar71xx
+Installed-Time: 1548146437
+Auto-Installed: yes
+
