@@ -97,4 +97,4 @@ Now you can access the file system under: http://<ip_address>:8081/
 If you want to clone this or build your own module (Raspberry Pi 2 Zero W) which sends the serial signals, please remember that you need an converter chip like the MAX3232 to convert the 3.3v UART of the PI or an ESP to the RS232 signal (which can be 12V).
 All needed files (mainly the /www/ ) are in this repository.
 
-[Carambola 2 firmware 4.03](firmware/README.md)
+[Carambola 2 firmware versions](firmware/) | [Version 4.03](firmware/v4.03/)
