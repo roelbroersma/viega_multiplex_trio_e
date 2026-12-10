@@ -92,11 +92,19 @@ wait 1.8 seconds
 Fr    -> ACK 3B 38
 ```
 
-With an exclusive UART reader and each ACK checked before continuing, this stopped the unit after API/serial starts. It is not a universal OFF guarantee: after a manual start, the same bench did not acknowledge `Ft(0)`, `Ft(11)`, `Ft(23)` or `Fp000`. Register reads worked again after manual OFF; a subsequent identification completed 48 of 48 reads successfully. The reason for this operating-state difference is unresolved. A successful HTTP response alone does not establish physical success. [Native stop and state handling](firmware/v4.03/tlc-iot-protocol.md#stop-semantics-and-the-meanings-of-zero)
+With an exclusive UART reader and each ACK checked before continuing, this stopped the unit after API/serial starts. It is not a universal OFF guarantee: in manually ON, display-active tests, the same bench did not acknowledge `Ft(0)`, `Ft(11)`, `Ft(23)` or `Fp000`. Register reads worked again after manual OFF; a subsequent identification completed 48 of 48 reads successfully. The reason for this operating-state difference is unresolved. A successful HTTP response alone does not establish physical success. [Native stop and state handling](firmware/v4.03/tlc-iot-protocol.md#stop-semantics-and-the-meanings-of-zero)
+
+A later comparison physically captured the identical eight-byte `Fp000` request, `80 46 70 30 30 30 34 36`, on external yellow in three states. OFF and ON with a dark LCD returned `00646` at module RX43 in 15 ms. Manually ON with the LCD lit returned no native bytes within two seconds; the LCD and knob ring stayed lit.
+
+A separate passive capture on the original green return wire recorded zero bytes during a lit-state `Fp000` test. Manual OFF required two knob presses in that trial and produced 246 bytes, including the known 40-byte OFF group. This green-wire result is external reception only; no native RX recording is available for that trial.
+
+A subsequent manual ON/OFF cycle without serial requests between the two actions needed one knob press each and produced 100 bytes at ON and 142 bytes at OFF on green. From confirmed OFF, one `Fp000` then returned the same five bytes, `00646`, both on external green and at RX43, with a 14 ms native transaction time. This validates the return measurement; it does not prove that the earlier read caused the extra OFF press. Yellow and green were captured in separate runs.
 
 ### Confirmed outlet switching with an electrical BREAK
 
 A confirmed manual display switch produced approximately **102 ms BREAK, 593 ms released, then 108 ms BREAK**. Replaying a real UART BREAK with `TIOCSBRK`/`TIOCCBRK`, with about 700 ms between pulse starts, physically switched the outlet **after manual ON with the local display active**. Sending a NUL byte is not the same electrical signal.
+
+A later replay measured on external yellow had BREAK widths of **102.17 ms and 108.51 ms**, with **699.57 ms between starts**, and switched only the outlet in the lit state.
 
 The same replay did not produce a confirmed switch after isolated `Ft`, QuickAccess or Home starts that opened the valve while leaving the display dark. One or two BREAKs from OFF also gave no visible response. These observations establish a working toggle under specific conditions, not an absolute outlet-select command or a general display-wake command. [Source analysis and observation limits](firmware/v4.03/tlc-iot-protocol.md#favorites-stop-and-outlet-selection)
 
@@ -110,7 +118,7 @@ A separate receive-only capture on module RX pin 43, with the normal daemon paus
 | Manual ON; display lit immediately | `EsEr00IbBdBa0018...` |
 | First display press | `Bb00` |
 
-These are received observations and possible status messages, **not proven outgoing motor commands or LCD-wake instructions**. Read timestamps can include previously buffered data. The direction toward the display must be distinguished from IoT TX toward the mixing controller; replaying received text on the latter is not an established substitute. `Fn` occurs during initialization/reset, but its MCU-side effects are unknown and it is not a demonstrated wake recipe.
+These are received observations and possible status messages, **not proven outgoing motor commands or LCD-wake instructions**. Read timestamps can include previously buffered data. Module RX43 must be distinguished from IoT TX toward the mixing controller; replaying received text on the latter is not an established substitute. The exact MCU-TX-to-LCD-RX netlist remains untraced. `Fn` occurs during initialization/reset, but its MCU-side effects are unknown and it is not a demonstrated wake recipe.
 
 Several captures contain the same complete 100-byte manual-ON group. At two reported outlet switches, a later group changes `Ba0018` to `Ba0019`. The `Ba` groups may describe indexed menu icons: an OFF-list's final value also moves between indices when an earlier item is absent. Thus `18`/`19` must not be assumed to be a writable direction bit. The numeric bytes appear to encode nibbles as `0x30 + nibble`; for example, `Eb017<` decodes to 380, consistent with the known 38.0 °C setting. These field meanings still need a separate display-side test.
 
