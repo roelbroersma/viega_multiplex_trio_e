@@ -57,7 +57,7 @@ From `tlc-iot` in Wi-Fi firmware **4.03**. `…` marks omitted parameters.
 | `Fi…`, `Fj…` | Colour/display-setting helper. Individual effects and LCD wake behavior are unconfirmed. |
 | `Fs0`, `Fs1` | Control the electric drain plug (`popup`). |
 | `Fb000` | Sent during the normal stop sequence. Its effect on its own is unknown. |
-| `Fr` | Used after stop and in idle routines. Its independent effect is unknown. |
+| `Fr` | Used after stop and in idle routines. A standalone request closed an `Ft11`-started valve in one confirmed trial; its general semantics remain unresolved. |
 | `Fl` | Reads the five-digit water measurement used to track filling. Its physical unit is unconfirmed. |
 | `Fn` | Sent at initialization and by the web reset function, whose UI describes a device restart. Its MCU-side behavior is not fully mapped. |
 | `Fk` | Reads the three-digit temperature measurement. The web interface divides it by ten to report degrees. |
@@ -104,6 +104,8 @@ After that bare OFF-state read, the next single ON press produced only the refer
 
 A separate immediate `Ft11 -> ACK -> Fr -> ACK` trial received both acknowledgements, but the operator reported no physical reaction. Sending only `Ft11` afterwards did open the valve on the standard overhead-shower side, with a red knob ring and dark LCD. The known stop sequence then received all three ACKs and physically returned the valve to rest. The immediate Ft/Fr pair is not a demonstrated start or LCD-wake recipe; the MCU-side meaning of `Fr` remains unresolved.
 
+A later standalone `Fr`, sent after the operator had confirmed that `Ft11` had opened the valve, received ACK `3B 38` in 9 ms. The valve closed, the red knob ring went out, and the LCD stayed dark. The green return contained only that two-byte ACK; no further native RX bytes arrived during the ten-second observation. This trial did not produce local ON or LCD wake, so this `Fr`-after-`Ft11` route is closed as a wake attempt in this setup.
+
 ### Confirmed outlet switching with an electrical BREAK
 
 A confirmed manual display switch produced approximately **102 ms BREAK, 593 ms released, then 108 ms BREAK**. Replaying a real UART BREAK with `TIOCSBRK`/`TIOCCBRK`, with about 700 ms between pulse starts, physically switched the outlet **after manual ON with the local display active**. Sending a NUL byte is not the same electrical signal.
@@ -126,9 +128,9 @@ These are received observations and possible status messages, **not proven outgo
 
 In these bench observations, OFF returns the selector to its middle position and the next start selects the overhead shower, including after the hand shower was previously selected. The previous outlet choice is not retained; this has already been tested repeatedly. The icon revealed by the first display press shows the **destination offered for the next confirming press**, rather than the currently active outlet. A hand-shower icon before confirmation therefore does not prove that the hand shower is already selected.
 
-During a clean recording on external yellow, ordinary knob activation lit the LCD and ring without any new captured yellow byte, BREAK or RxD edge between startup and the next host request. The knob uses the separate **TLI A** input. No equivalent local-ON command was identified in the audited 4.03 UART paths. Emulating the actual knob input from an additional Carambola GPIO is a possible hardware route, but its contact, voltage, pin assignment and interface remain unverified; no such connection has been made.
+During a clean recording on external yellow, ordinary knob activation lit the LCD and ring without any new captured yellow byte, BREAK or RxD edge between startup and the next host request. The knob uses the separate **TLI A** input. No equivalent local-ON command was identified in the audited 4.03 UART paths. Work currently focuses on the existing serial controller/service path; TLI A emulation using GPIO or additional wires is parked.
 
-On the disconnected eight-wire knob cable, the blue/pink pair gave continuity only while the knob was pressed, and stopped doing so on release. This identifies a candidate press-contact pair. Numeric contact resistance and controller-side input voltage are still pending; no GPIO or external driver has been connected. Rear photographs show the potted PCB and wire solder pads, but do not expose the switch mechanism or establish the complete circuit.
+On the disconnected eight-wire knob cable, the blue/pink pair gave continuity only while the knob was pressed, and stopped doing so on release. This identifies a candidate press-contact pair. A later report gave 1.3 Ω while pressed; the plug/power condition was not restated with that numeric measurement. Controller-side input voltage remains unknown; no GPIO or external driver has been connected. Rear photographs show the potted knob PCB and wire solder pads, but do not expose the switch mechanism or establish the complete circuit. The operator also reports that the mixing controller's main PCB is potted, preventing a straightforward reading of its MCU marking.
 
 Several captures contain the same complete 100-byte manual-ON group. At two reported outlet switches, a later group changes `Ba0018` to `Ba0019`. The `Ba` groups may describe indexed menu icons: an OFF-list's final value also moves between indices when an earlier item is absent. Thus `18`/`19` must not be assumed to be a writable direction bit. The numeric bytes appear to encode nibbles as `0x30 + nibble`; for example, `Eb017<` decodes to 380, consistent with the known 38.0 °C setting. These field meanings still need a separate display-side test.
 
