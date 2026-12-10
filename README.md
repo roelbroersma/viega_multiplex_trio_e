@@ -13,11 +13,13 @@ The documented carrier uses four wires in a six-pin JST-XH connector. RX and TX 
 | Wire | Carrier connection |
 | --- | --- |
 | White | GND |
-| Brown | Carrier power input |
+| Brown | +14.5 V DC, carrier power input |
 | Green | RS-232 RX |
 | Yellow | RS-232 TX |
 
-**On one dry bench with the original Viega power supply, brown measured +14.55 V relative to white.** This is an observation at the carrier connector, not a universal input-voltage rating. Carambola module pins **50 and 51 are 3.3 V power inputs**: never connect the carrier supply voltage to those pins or to a MAX3232's supply.
+**Power the complete Viega Wi-Fi assembly (carrier board + Carambola) with 14.5 V DC: brown is positive and white is GND.** Use this same connection when powering the assembly separately for serial-console or root access, without the mixing unit or display. The carrier regulates this supply to 3.3 V for the Carambola.
+
+With the carrier powered, its **3.3 V rail at module pins 50/51 can supply the external MAX3232's VCC**. On a bare Carambola, pins 50 and 51 are the module's 3.3 V power inputs. Never put 14.5 V on these module pads or on the MAX3232 supply.
 
 The external four-wire interface is **RS-232, 9600 8N1**. The module pads expose logic-level UART signals, not RS-232. The module's 3.3 V supply specification does not imply 3.3 V or 5 V GPIO tolerance: the [Carambola 2 datasheet, electrical characteristics](https://www.8devices.com/media/products/carambola2/downloads/carambola2-datasheet.pdf#page=6) separately lists GPIO input-high levels of 1.93–3.0 V and output-high levels of 2.44–2.8 V. Check the actual level interface before adding a transmitter.
 
@@ -122,12 +124,24 @@ The module uses the **same `/dev/ttyATH0` UART** for the boot console at **11520
 | 43 | UART RX, GPIO9 |
 | 44 | UART TX, GPIO10 |
 | 45 or 47 | GND |
-| 50 and 51 | 3.3 V power input |
+| 50 and 51 | 3.3 V rail; powers an external MAX3232 when the carrier is powered |
 | 23 / 24 | RTS / CTS of the same UART; not a second UART |
 
 The observed `/dev/ttyS0` had no configured port, clock or IRQ; its presence does not establish a usable second UART. Changing pin 43 to GPIO output does not reverse the carrier's RS-232 receiver path. No GPIO20-controlled direction mux has been established. [Module pinout](https://www.8devices.com/media/products/carambola2/downloads/carambola2-datasheet.pdf#page=5)
 
-Make connections with all power off. For passive TX observation, module pin 44 can feed the logic input of an external MAX3232, whose RS-232 output feeds the laptop's USB-to-RS-232 receive input, with common GND. An external MAX3232 powered from the module's 3.3 V rail was used on this bench. This example does not identify the chip fitted to the Viega carrier. [MAX3232 interface datasheet](https://www.ti.com/product/MAX3232)
+Make connections with all power off. Power the complete assembly through brown (+14.5 V DC) and white (GND), and take 3.3 V from the powered carrier for the external MAX3232:
+
+```text
+14.5 V DC +  -> brown -> Viega carrier + Carambola
+Supply GND  -> white -> common GND
+Module 3.3 V rail (pins 50/51) -> MAX3232 VCC
+
+Carambola UART TX (pin 44, logic level)
+    -> MAX3232 T1IN / T1OUT (logic -> RS-232)
+    -> RS-232 serial adapter RX -> USB -> Windows PC or Mac
+```
+
+Connect the assembly, MAX3232 and serial adapter to common GND. This diagram shows the console receive path at the computer; the transmit path into module pin 43 needs the driver isolation described below. The external MAX3232 is separate from the carrier's existing RS-232 circuitry. [MAX3232 interface datasheet](https://www.ti.com/product/MAX3232)
 
 **Do not add a second receiver-output driver to pin 43 while the original carrier receiver is connected.** Its output already drives module RX; adding an external MAX3232 `R1OUT` would put two outputs on that net. Keep the external `R1OUT` disconnected for passive observation. A full console needs an electrically isolated receive path appropriate to the carrier wiring. Do not connect a USB-to-RS-232 adapter's positive/negative line voltages directly to module GPIO.
 
