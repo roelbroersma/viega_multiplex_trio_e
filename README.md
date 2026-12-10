@@ -116,6 +116,8 @@ Several captures contain the same complete 100-byte manual-ON group. At two repo
 
 On the OFF bench, a single normal `Fn` received its ACK and, about 7.14 seconds later, the same 40-byte group seen at manual OFF. All 256 `Fp` register reads subsequently succeeded. This preserves a configuration baseline; it does not identify the MCU or demonstrate LCD wake.
 
+During a later observed repeat, both motors briefly moved left/right and returned to their starting positions while the display and knob light stayed dark. This is consistent with initialization/reference movement; `Fn` alone did not wake the display in this setup.
+
 ## Connect a console to the Wifi Module (via serial)
 The module uses the **same `/dev/ttyATH0` UART** for the boot console at **115200 8N1** and controller traffic at **9600 8N1** after the Viega software starts.
 
@@ -142,6 +144,8 @@ Carambola UART TX (pin 44, logic level)
 ```
 
 Connect the assembly, MAX3232 and serial adapter to common GND. This diagram shows the console receive path at the computer; the transmit path into module pin 43 needs the driver isolation described below. The external MAX3232 is separate from the carrier's existing RS-232 circuitry. [MAX3232 interface datasheet](https://www.ti.com/product/MAX3232)
+
+**This pin-44 tap records the Carambola's own TX before the carrier's line driver.** It does not automatically observe display-TX activity on the external yellow bus wire. The historical, physically confirmed manual display-BREAK capture was taken on that external yellow wire. These measurement points must be distinguished when comparing successful and unsuccessful commands; a correct frame on pad 44 alone does not establish its signal at the mixing-unit receiver.
 
 **Do not add a second receiver-output driver to pin 43 while the original carrier receiver is connected.** Its output already drives module RX; adding an external MAX3232 `R1OUT` would put two outputs on that net. Keep the external `R1OUT` disconnected for passive observation. A full console needs an electrically isolated receive path appropriate to the carrier wiring. Do not connect a USB-to-RS-232 adapter's positive/negative line voltages directly to module GPIO.
 
