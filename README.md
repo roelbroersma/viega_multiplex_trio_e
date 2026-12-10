@@ -41,7 +41,7 @@ Power supply -> mixing unit -> Wi-Fi carrier -> display
 
 The rotary knob is not inserted into the display cable by the Wi-Fi carrier. A BREAK on the display/controller UART is therefore not a proven replica of one, two or three knob presses for favorites 1, 2 and 3.
 
-The published updater installs `iot.bin` on the Carambola, not on the mixing controller. The mixing-unit MCU, whether it is a PIC, and its firmware-update method remain unknown. A recent bench identification returned mode 6, manufacturer `Viega C` and model `TLC30FTD LCD Bath`; the EEPROM-schema fields returned 20 and 5, which do not establish the MCU firmware version. [Updater](www/inc/update.php#L17-L37) · [Identification and register interpretation](firmware/v4.03/tlc-iot-protocol.md#controller-values-read-by-tlc-iot)
+The published updater installs `iot.bin` on the Carambola, not on the mixing controller. The mixing-unit MCU, whether it is a PIC, and its firmware-update method remain unknown. A recent bench identification returned mode 6, manufacturer `Viega C` and model `TLC30FTD LCD Bath`; the EEPROM-schema fields returned 20 and 5, which do not establish the MCU firmware version. The API's `version_controller: 1.0` is also not a firmware identification: in 4.03, its `Zb` handler returns a fixed value without a controller UART read. [Updater](www/inc/update.php#L17-L37) · [Identification and register interpretation](firmware/v4.03/tlc-iot-protocol.md#controller-values-read-by-tlc-iot) · [Fixed version response](firmware/v4.03/tlc-iot-4.03-pseudocode.c#L3082-L3088)
 
 ### Known commands
 
@@ -109,6 +109,10 @@ A separate receive-only capture on module RX pin 43, with the normal daemon paus
 | First display press | `Bb00` |
 
 These are received observations and possible status messages, **not proven outgoing motor commands or LCD-wake instructions**. Read timestamps can include previously buffered data. The direction toward the display must be distinguished from IoT TX toward the mixing controller; replaying received text on the latter is not an established substitute. `Fn` occurs during initialization/reset, but its MCU-side effects are unknown and it is not a demonstrated wake recipe.
+
+Several captures contain the same complete 100-byte manual-ON group. At two reported outlet switches, a later group changes `Ba0018` to `Ba0019`. The `Ba` groups may describe indexed menu icons: an OFF-list's final value also moves between indices when an earlier item is absent. Thus `18`/`19` must not be assumed to be a writable direction bit. The numeric bytes appear to encode nibbles as `0x30 + nibble`; for example, `Eb017<` decodes to 380, consistent with the known 38.0 °C setting. These field meanings still need a separate display-side test.
+
+On the OFF bench, a single normal `Fn` received its ACK and, about 7.14 seconds later, the same 40-byte group seen at manual OFF. All 256 `Fp` register reads subsequently succeeded. This preserves a configuration baseline; it does not identify the MCU or demonstrate LCD wake.
 
 ## Connect a console to the Wifi Module (via serial)
 The module uses the **same `/dev/ttyATH0` UART** for the boot console at **115200 8N1** and controller traffic at **9600 8N1** after the Viega software starts.
