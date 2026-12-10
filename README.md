@@ -6,21 +6,42 @@ Viega officially said they are not building new modules and are selling their st
 
 
 ## Hardware
-The Wifi module is a Carambola 2 (by 8devices: https://8devices.com), on a small PCB with an RS232 chip and some stepdowns for the power supply of the Carambola 2.
-Connected by a 4 wire cable (on a 6pin JST-XH connector): GND (white), RX (green), TX (yellow), VCC (brown).
-The RX/TX/GND is a RS232 signal using 9600 8N1.
+The Wi-Fi module is a [Carambola 2 by 8devices](https://www.8devices.com), mounted on a Viega carrier with power regulation and an RS-232 interface. The exact carrier transceiver and its signal routing have not been identified.
+
+The documented carrier uses four wires in a six-pin JST-XH connector. RX and TX below are named from the Wi-Fi module's perspective.
+
+| Wire | Carrier connection |
+| --- | --- |
+| White | GND |
+| Brown | Carrier power input |
+| Green | RS-232 RX |
+| Yellow | RS-232 TX |
+
+**On one dry bench with the original Viega power supply, brown measured +14.55 V relative to white.** This is an observation at the carrier connector, not a universal input-voltage rating. Carambola module pins **50 and 51 are 3.3 V power inputs**: never connect the carrier supply voltage to those pins or to a MAX3232's supply.
+
+The external four-wire interface is **RS-232, 9600 8N1**. The module pads expose logic-level UART signals, not RS-232. The module's 3.3 V supply specification does not imply 3.3 V or 5 V GPIO tolerance: the [Carambola 2 datasheet, electrical characteristics](https://www.8devices.com/media/products/carambola2/downloads/carambola2-datasheet.pdf#page=6) separately lists GPIO input-high levels of 1.93–3.0 V and output-high levels of 2.44–2.8 V. Check the actual level interface before adding a transmitter.
 
 ![image](https://github.com/user-attachments/assets/05680862-cc1d-48a4-8b3e-6fdac5fcb3ce)
 
 
 ## Software
-It's running a webserver (lighthttpd) with some .php files. It uses a web API, see this Github REPO for more info about the Web API: https://github.com/AxelTerizaki/homebridge-trio-e
+It runs a webserver (lighttpd) with PHP files. For more information about the web API, see https://github.com/AxelTerizaki/homebridge-trio-e.
 
 It sends and receives RS232 commands.
 
 ## Multiplex Trio E3 controller bus
 
-The Carambola 2 Wi-Fi module talks to the mixing-unit controller over RS-232 at **9600 baud, 8N1**. The web interface passes commands to `tlc-iot`, which sends them over the serial line. The two units report separate firmware versions. The published updater installs `iot.bin` on the Carambola. The mixing-unit chip and its firmware update method are still unknown. [Hardware](#hardware) · [Updater](www/inc/update.php#L17-L37)
+The web interface passes commands to `tlc-iot`, which talks to the mixing-unit controller over RS-232 at **9600 baud, 8N1**. The observed physical arrangement is:
+
+```text
+Power supply -> mixing unit -> Wi-Fi carrier -> display
+                  ^
+                  +-- separate rotary-knob connection
+```
+
+The rotary knob is not inserted into the display cable by the Wi-Fi carrier. A BREAK on the display/controller UART is therefore not a proven replica of one, two or three knob presses for favorites 1, 2 and 3.
+
+The published updater installs `iot.bin` on the Carambola, not on the mixing controller. The mixing-unit MCU, whether it is a PIC, and its firmware-update method remain unknown. A recent bench identification returned mode 6, manufacturer `Viega C` and model `TLC30FTD LCD Bath`; the EEPROM-schema fields returned 20 and 5, which do not establish the MCU firmware version. [Updater](www/inc/update.php#L17-L37) · [Identification and register interpretation](firmware/v4.03/tlc-iot-protocol.md#controller-values-read-by-tlc-iot)
 
 ### Known commands
 
@@ -31,40 +52,102 @@ From `tlc-iot` in Wi-Fi firmware **4.03**. `…` marks omitted parameters.
 | `FpDDD` | Reads a controller register. `DDD` is a three-digit decimal address. |
 | `Fu…` | Sets the target water temperature. |
 | `Ft…` | Sets the flow. |
-| `Fi…`, `Fj…` | Set display and colour values. Individual parameters are still unclear. |
+| `Fi…`, `Fj…` | Colour/display-setting helper. Individual effects and LCD wake behavior are unconfirmed. |
 | `Fs0`, `Fs1` | Control the electric drain plug (`popup`). |
-| `Fb000` | Used during fill/reset. Its effect on its own is unknown. |
-| `Fr` | Used in the refresh/reset sequence. |
+| `Fb000` | Sent during the normal stop sequence. Its effect on its own is unknown. |
+| `Fr` | Used after stop and in idle routines. Its independent effect is unknown. |
 | `Fl` | Reads the five-digit water measurement used to track filling. Its physical unit is unconfirmed. |
-| `Fn` | Used during initialisation or notification. Exact role unknown. |
+| `Fn` | Sent at initialization and by the web reset function, whose UI describes a device restart. Its MCU-side behavior is not fully mapped. |
 | `Fk` | Reads the three-digit temperature measurement. The web interface divides it by ten to report degrees. |
 
 [Full 4.03 protocol map, disassembly and pseudocode](firmware/v4.03/tlc-iot-protocol.md)
 
-## Connect a console to the Wifi Module (via serial)
-Solder a RX (pin 43), TX (pin 44) and GND (pin 47) wire to the Carambola 2 module, this is quite simple because the solder points are quite big.
-![image](https://github.com/user-attachments/assets/b6444457-95e1-4051-a275-cfd323a621c6)
-Keep it connected to the Viega Multiplex Trio E unit because of the poswer supply.
-You need an MAX3232 chip to convert the TTL signals of the Carambola 2 to RS232 (to your laptop).
-```CARAMBOLA2 <-----> MAX3232 CHIP <------>  SERIAL-TO-USB CABLE in LAPTOP```
-There are also all-in-one RS232-TTL converters (even with USB) for just a few euro.
-I did it with a Startech ICUSB2321F Serial to USB cable because it has an FTDI FT232RL Chipset which always works and doens't need any drivers for windows. I used a Breadboard, a MAX3232 chip and some Dupont wires. If you use al all-in-one RS232-TTL-USB cable, you don't need this.
-Use your favorite console tool (TerraTerm, SecureCRT or Putty) and connect to the COM port. Console settings are: 115200, 8, N, 1.
+### Wire format and confirmed bench behavior
 
-When booting you see the serial data on your console. During boot (after about 7 seconds), press **f** (followed by **ENTER**) to abort the boot process and enter failsafe mode. I you don't do this, you will lose console because the software will switch the UART to 9600 8, N, 1 because of writing commands to the Viega Multiplex Trio E. So you need to abort the boot process.
+These are physical controller frames, distinct from the web application's local command protocol:
+
+```text
+80 | command bytes | checksum high | checksum low
+```
+
+The checksum is the low eight bits of the sum of the **command bytes**, excluding `80`. Each checksum nibble is encoded as `0x30 + nibble`, so values 10–15 become `: ; < = > ?`. There is no trailing CR. Parameter encoding depends on the family: **Ft uses two binary decimal digits, not ASCII digits**; `Fu068` and `Fb000` use the ASCII digits shown. [Original transaction and flow routines](firmware/v4.03/tlc-iot-4.03-pseudocode.c)
+
+| Request | Full frame in hexadecimal | Meaning on the tested controller |
+| --- | --- | --- |
+| `Ft(0)` | `80 46 74 00 00 3B 3A` | Zero flow request |
+| `Ft(11)` | `80 46 74 01 01 3B 3C` | Intermediate flow setpoint |
+| `Ft(23)` | `80 46 74 02 03 3B 3F` | Maximum on this controller family |
+| `Fu068` | `80 46 75 30 36 38 35 39` | 38 °C in the observed temperature encoding |
+
+The 4.03 initialization selects a maximum flow scale of **15 or 23**, depending on controller information. On this bench, increasing 11 to 23 opened the valve further on the same side. These are not established values in litres/minute or absolute motor angles, and the `Ft` formatter contains no outlet or direction field. An ordinary negative integer such as `-1` is converted to unsigned and clamped to maximum; it does not select the opposite direction.
+
+The complete native stop is:
+
+```text
+Ft(0) -> ACK 3B 3A
+Fb000 -> ACK 33 38
+wait 1.8 seconds
+Fr    -> ACK 3B 38
+```
+
+With an exclusive UART reader and each ACK checked before continuing, this stopped the unit after API/serial starts. It is not a universal OFF guarantee: after a manual start, the same bench did not acknowledge `Ft(0)`, `Ft(11)`, `Ft(23)` or `Fp000`. Register reads worked again after manual OFF; a subsequent identification completed 48 of 48 reads successfully. The reason for this operating-state difference is unresolved. A successful HTTP response alone does not establish physical success. [Native stop and state handling](firmware/v4.03/tlc-iot-protocol.md#stop-semantics-and-the-meanings-of-zero)
+
+### Confirmed outlet switching with an electrical BREAK
+
+A confirmed manual display switch produced approximately **102 ms BREAK, 593 ms released, then 108 ms BREAK**. Replaying a real UART BREAK with `TIOCSBRK`/`TIOCCBRK`, with about 700 ms between pulse starts, physically switched the outlet **after manual ON with the local display active**. Sending a NUL byte is not the same electrical signal.
+
+The same replay did not produce a confirmed switch after isolated `Ft`, QuickAccess or Home starts that opened the valve while leaving the display dark. One or two BREAKs from OFF also gave no visible response. These observations establish a working toggle under specific conditions, not an absolute outlet-select command or a general display-wake command. [Source analysis and observation limits](firmware/v4.03/tlc-iot-protocol.md#favorites-stop-and-outlet-selection)
+
+### Incoming display/status traffic
+
+A separate receive-only capture on module RX pin 43, with the normal daemon paused, recorded 213 bytes around manual operation. Examples, with intervening bytes omitted:
+
+| Observed state/action | Received text |
+| --- | --- |
+| OFF | `BdBa0002...Ia` |
+| Manual ON; display lit immediately | `EsEr00IbBdBa0018...` |
+| First display press | `Bb00` |
+
+These are received observations and possible status messages, **not proven outgoing motor commands or LCD-wake instructions**. Read timestamps can include previously buffered data. The direction toward the display must be distinguished from IoT TX toward the mixing controller; replaying received text on the latter is not an established substitute. `Fn` occurs during initialization/reset, but its MCU-side effects are unknown and it is not a demonstrated wake recipe.
+
+## Connect a console to the Wifi Module (via serial)
+The module uses the **same `/dev/ttyATH0` UART** for the boot console at **115200 8N1** and controller traffic at **9600 8N1** after the Viega software starts.
+
+| Carambola module pin | Function |
+| --- | --- |
+| 43 | UART RX, GPIO9 |
+| 44 | UART TX, GPIO10 |
+| 45 or 47 | GND |
+| 50 and 51 | 3.3 V power input |
+| 23 / 24 | RTS / CTS of the same UART; not a second UART |
+
+The observed `/dev/ttyS0` had no configured port, clock or IRQ; its presence does not establish a usable second UART. Changing pin 43 to GPIO output does not reverse the carrier's RS-232 receiver path. No GPIO20-controlled direction mux has been established. [Module pinout](https://www.8devices.com/media/products/carambola2/downloads/carambola2-datasheet.pdf#page=5)
+
+Make connections with all power off. For passive TX observation, module pin 44 can feed the logic input of an external MAX3232, whose RS-232 output feeds the laptop's USB-to-RS-232 receive input, with common GND. An external MAX3232 powered from the module's 3.3 V rail was used on this bench. This example does not identify the chip fitted to the Viega carrier. [MAX3232 interface datasheet](https://www.ti.com/product/MAX3232)
+
+**Do not add a second receiver-output driver to pin 43 while the original carrier receiver is connected.** Its output already drives module RX; adding an external MAX3232 `R1OUT` would put two outputs on that net. Keep the external `R1OUT` disconnected for passive observation. A full console needs an electrically isolated receive path appropriate to the carrier wiring. Do not connect a USB-to-RS-232 adapter's positive/negative line voltages directly to module GPIO.
+
+![image](https://github.com/user-attachments/assets/b6444457-95e1-4051-a275-cfd323a621c6)
+
+The bench used a StarTech ICUSB2321F USB-to-RS-232 cable with an FTDI chipset. It still requires a suitable Windows driver; installed drivers can make that automatic. A USB-to-logic-UART cable is a different interface and must have compatible signal levels. Use a terminal such as Tera Term, SecureCRT or PuTTY at **115200 8N1** for boot, without hardware flow control.
+
+When booting, wait for the failsafe invitation and press **f** followed by **ENTER**. The timing varies; the invitation appeared after roughly seven seconds in an earlier run. Without failsafe, the Viega software switches the UART to 9600 8N1 and uses it for the controller, so it is no longer an ordinary 115200-baud console.
 If you abort the boot process, you don't have Wifi (and although the Carambola 2 has a Wifi controller, there is no RJ45 port on the Wifi module).
 To enable WIFI, scan for SSID's, paste the following to the console:
 
-```ls /lib/modules/$(uname -r)/ | grep ath
+```sh
+ls /lib/modules/$(uname -r)/ | grep ath
 modprobe ath9k
 ifconfig wlan0 up
-iw dev wlan0 scan | grep SSID```
+iw dev wlan0 scan | grep SSID
+```
 
 To connect to an SSID and obtain an IP address using dhcp client, change the My_SSID and My_Secret_Password and paste it into the console:
-```mkfifo /tmp/wpa.conf
+```sh
+mkfifo /tmp/wpa.conf
 (
   echo 'network={'
-  echo '    ssid="My_SSID'
+  echo '    ssid="My_SSID"'
   echo '    psk="My_Secret_Password"'
   echo '    key_mgmt=WPA-PSK'
   echo '}'
@@ -76,8 +159,10 @@ ip a
 ```
 You will see the IP address.
 
-I created a folder in tmp (because that is the only Read-Write filesystem, the others are mounted Read-Only):
-```mkdir -p /var/tmp```
+The recovery example below uses temporary storage. The normal writable overlay may need `mount_root` in failsafe; `/tmp` is not the only possible writable filesystem.
+```sh
+mkdir -p /var/tmp
+```
 
 Created a .tar with some files I wanted to get and setup a webserver using this:
 ```
@@ -96,7 +181,7 @@ Now you can access the file system under: http://<ip_address>:8081/
 
 
 ## Building your own Wifi module
-If you want to clone this or build your own module (Raspberry Pi 2 Zero W) which sends the serial signals, please remember that you need an converter chip like the MAX3232 to convert the 3.3v UART of the PI or an ESP to the RS232 signal (which can be 12V).
+If you build a replacement module, such as a Raspberry Pi Zero 2 W or ESP-based unit, use an appropriate RS-232 transceiver between its logic UART and the Viega cable. Match the transceiver's logic-side voltage to the host's actual I/O specification. RS-232 uses bipolar line levels and must not be wired directly to GPIO. The carrier supply and UART signal voltage are separate specifications.
 All needed files (mainly the /www/ ) are in this repository.
 
 [Carambola 2 firmware versions](firmware/) | [Version 4.03](firmware/v4.03/)
