@@ -102,6 +102,8 @@ A subsequent manual ON/OFF cycle without serial requests between the two actions
 
 After that bare OFF-state read, the next single ON press produced only the reference-like startup cycle, leaving the display and knob ring dark. The stock generic register-read handler also sends `Fr` after a successful read when its callback is Idle. A fixed `Fp000 -> reply -> Fr -> ACK` trial from confirmed OFF then allowed normal ON with one knob press, a lit display and ring, and the normal 100-byte ON group. The subsequent ordinary OFF also worked with one press. This supports retaining the stock Idle epilogue for this read; it does not establish a general handoff function for `Fr` or exclude electrical margin problems.
 
+A separate immediate `Ft11 -> ACK -> Fr -> ACK` trial received both acknowledgements, but the operator reported no physical reaction. Sending only `Ft11` afterwards did open the valve on the standard overhead-shower side, with a red knob ring and dark LCD. The known stop sequence then received all three ACKs and physically returned the valve to rest. The immediate Ft/Fr pair is not a demonstrated start or LCD-wake recipe; the MCU-side meaning of `Fr` remains unresolved.
+
 ### Confirmed outlet switching with an electrical BREAK
 
 A confirmed manual display switch produced approximately **102 ms BREAK, 593 ms released, then 108 ms BREAK**. Replaying a real UART BREAK with `TIOCSBRK`/`TIOCCBRK`, with about 700 ms between pulse starts, physically switched the outlet **after manual ON with the local display active**. Sending a NUL byte is not the same electrical signal.
@@ -121,6 +123,8 @@ A separate receive-only capture on module RX pin 43, with the normal daemon paus
 | First display press | `Bb00` |
 
 These are received observations and possible status messages, **not proven outgoing motor commands or LCD-wake instructions**. Read timestamps can include previously buffered data. Module RX43 must be distinguished from IoT TX toward the mixing controller; replaying received text on the latter is not an established substitute. The exact MCU-TX-to-LCD-RX netlist remains untraced. `Fn` occurs during initialization/reset, but its MCU-side effects are unknown and it is not a demonstrated wake recipe.
+
+In these bench observations, the standard start is the overhead shower. The icon revealed by the first display press shows the **destination offered for the next confirming press**, rather than the currently active outlet. A hand-shower icon before confirmation therefore does not prove that the hand shower is already selected.
 
 Several captures contain the same complete 100-byte manual-ON group. At two reported outlet switches, a later group changes `Ba0018` to `Ba0019`. The `Ba` groups may describe indexed menu icons: an OFF-list's final value also moves between indices when an earlier item is absent. Thus `18`/`19` must not be assumed to be a writable direction bit. The numeric bytes appear to encode nibbles as `0x30 + nibble`; for example, `Eb017<` decodes to 380, consistent with the known 38.0 °C setting. These field meanings still need a separate display-side test.
 
