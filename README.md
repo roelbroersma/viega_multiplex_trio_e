@@ -100,6 +100,8 @@ A separate passive capture on the original green return wire recorded zero bytes
 
 A subsequent manual ON/OFF cycle without serial requests between the two actions needed one knob press each and produced 100 bytes at ON and 142 bytes at OFF on green. From confirmed OFF, one `Fp000` then returned the same five bytes, `00646`, both on external green and at RX43, with a 14 ms native transaction time. This validates the return measurement; it does not prove that the earlier read caused the extra OFF press. Yellow and green were captured in separate runs.
 
+After that bare OFF-state read, the next single ON press produced only the reference-like startup cycle, leaving the display and knob ring dark. The stock generic register-read handler also sends `Fr` after a successful read when its callback is Idle. A fixed `Fp000 -> reply -> Fr -> ACK` trial from confirmed OFF then allowed normal ON with one knob press, a lit display and ring, and the normal 100-byte ON group. The subsequent ordinary OFF also worked with one press. This supports retaining the stock Idle epilogue for this read; it does not establish a general handoff function for `Fr` or exclude electrical margin problems.
+
 ### Confirmed outlet switching with an electrical BREAK
 
 A confirmed manual display switch produced approximately **102 ms BREAK, 593 ms released, then 108 ms BREAK**. Replaying a real UART BREAK with `TIOCSBRK`/`TIOCCBRK`, with about 700 ms between pulse starts, physically switched the outlet **after manual ON with the local display active**. Sending a NUL byte is not the same electrical signal.
